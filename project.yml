@@ -1,0 +1,49 @@
+name: FreeFireExternal
+options:
+  bundleIdPrefix: com.rsvx7
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGNING_ALLOWED: NO
+    DEVELOPMENT_TEAM: ""
+    ENABLE_BITCODE: NO
+    ONLY_ACTIVE_ARCH: NO
+    ARCHS: arm64
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  FreeFireExternal:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rsvx7.ffexternal
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/App.entitlements
+    dependencies:
+      - target: BroadcastExtension
+        embed: true
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Broadcast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rsvx7.ffexternal.broadcast
+        INFOPLIST_FILE: Broadcast/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Broadcast/Broadcast.entitlements
+        SKIP_INSTALL: YES
+schemes:
+  FreeFireExternal:
+    build:
+      targets:
+        FreeFireExternal: all
+        BroadcastExtension: all
+    archive:
+      config: Release
